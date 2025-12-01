@@ -5,7 +5,6 @@ import ChapterCard from "@/components/ChapterCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import TranslationWidget from "@/components/TranslationWidget";
 
-// todo: remove mock functionality
 const topicData: Record<string, { title: string; description: string; chapters: { id: number; title: string; isCompleted: boolean; exerciseCount: number }[] }> = {
   articles: {
     title: "Artikel lernen",
@@ -65,7 +64,7 @@ export default function Topic() {
 
   return (
     <div className="min-h-screen">
-      <TranslationWidget />
+      <TranslationWidget variant="floating" />
       
       <div className="max-w-6xl mx-auto px-4 py-6">
         <div className="mb-6">

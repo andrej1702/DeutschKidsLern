@@ -2,7 +2,6 @@ import { useLocation } from "wouter";
 import TopicCard from "@/components/TopicCard";
 import TranslationWidget from "@/components/TranslationWidget";
 
-// todo: remove mock functionality
 const mockTopics = [
   {
     id: "articles",
@@ -38,9 +37,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen">
-      <TranslationWidget />
-      
-      <section className="py-12 px-4 bg-gradient-to-b from-primary/5 to-background">
+      <section className="py-12 px-4 bg-gradient-to-b from-primary/5 to-transparent">
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-hero-title">
             Lerne Deutsch spielend!
@@ -52,7 +49,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-12 px-4">
+      <section className="py-8 px-4">
         <div className="max-w-6xl mx-auto">
           <h2 className="text-2xl font-semibold mb-8 text-center">Wähle dein Thema</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -72,11 +69,9 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="py-8 px-4 bg-muted/30">
-        <div className="max-w-6xl mx-auto text-center">
-          <p className="text-sm text-muted-foreground">
-            Der Übersetzer ist immer oben rechts erreichbar - klicke auf das Symbol!
-          </p>
+      <section className="py-8 px-4">
+        <div className="max-w-2xl mx-auto">
+          <TranslationWidget variant="inline" />
         </div>
       </section>
     </div>

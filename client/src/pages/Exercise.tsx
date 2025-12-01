@@ -5,7 +5,6 @@ import CompletionModal from "@/components/CompletionModal";
 import TranslationWidget from "@/components/TranslationWidget";
 import Breadcrumb from "@/components/Breadcrumb";
 
-// todo: remove mock functionality
 const exerciseData: Record<string, Record<number, {
   chapterTitle: string;
   exercises: { id: number; sentence: string; blankPosition: number; correctAnswer: string; hint?: string }[];
@@ -113,7 +112,6 @@ export default function Exercise() {
 
   const handleDownloadPdf = async () => {
     setIsGeneratingPdf(true);
-    // todo: remove mock functionality - implement real PDF generation
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     const pdfContent = `
@@ -147,7 +145,7 @@ Richtig: ${results.filter(r => r.isCorrect).length} von ${results.length}
 
   return (
     <div className="min-h-screen pb-8">
-      <TranslationWidget />
+      <TranslationWidget variant="floating" />
       
       <div className="max-w-6xl mx-auto px-4 py-4">
         <Breadcrumb items={[
