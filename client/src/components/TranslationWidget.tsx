@@ -11,6 +11,74 @@ interface TranslationWidgetProps {
   variant?: "floating" | "inline";
 }
 
+const mockTranslations: Record<string, string> = {
+  "hund": "dog", "katze": "cat", "haus": "house", "schule": "school",
+  "buch": "book", "tisch": "table", "stuhl": "chair", "apfel": "apple",
+  "pferd": "horse", "vogel": "bird", "maus": "mouse", "elefant": "elephant",
+  "ball": "ball", "lampe": "lamp", "sofa": "sofa", "bett": "bed",
+  "schuhe": "shoes", "bild": "picture", "tasse": "cup",
+  "bleistift": "pencil", "radiergummi": "eraser", "heft": "notebook",
+  "schere": "scissors", "tasche": "bag",
+  "wiese": "meadow", "baum": "tree",
+  "galoppieren": "to gallop", "bellen": "to bark", "schlafen": "to sleep",
+  "sitzen": "to sit", "liegen": "to lie", "stehen": "to stand",
+  "hängen": "to hang", "sehen": "to see", "brauchen": "to need",
+  "sein": "to be", "haben": "to have",
+  "bin": "am (I am)", "bist": "are (you are)", "ist": "is",
+  "sind": "are (we/they are)", "hast": "have (you have)", "hat": "has",
+  "war": "was", "waren": "were", "hatte": "had", "hatten": "had (plural)",
+  "hattest": "had (you had)",
+  "müde": "tired", "glücklich": "happy", "krank": "sick", "groß": "big", "klein": "small",
+  "laut": "loud", "blau": "blue", "schwer": "heavy", "interessant": "interesting",
+  "auf": "on", "unter": "under", "neben": "next to", "über": "above/over",
+  "in": "in", "an": "at/on", "vor": "before/in front of", "hinter": "behind",
+  "zwischen": "between", "mit": "with", "ohne": "without", "für": "for",
+  "der": "the (masculine)", "die": "the (feminine)", "das": "the (neuter)",
+  "den": "the (accusative masculine)", "dem": "the (dative)",
+  "ich": "I", "du": "you", "er": "he", "sie": "she/they", "es": "it",
+  "wir": "we", "ihr": "you (plural)", "kinder": "children",
+  "freund": "friend", "hunger": "hunger", "zeit": "time", "spaß": "fun",
+  "gestern": "yesterday", "heute": "today", "morgen": "tomorrow",
+  "dog": "Hund", "cat": "Katze", "house": "Haus", "school": "Schule",
+  "book": "Buch", "table": "Tisch", "chair": "Stuhl", "apple": "Apfel",
+  "horse": "Pferd", "bird": "Vogel", "mouse": "Maus", "elephant": "Elefant",
+  "pencil": "Bleistift", "eraser": "Radiergummi", "notebook": "Heft",
+  "scissors": "Schere", "bag": "Tasche", "tired": "müde", "happy": "glücklich",
+};
+
+const mockExplanations: Record<string, { translation: string; explanation: string }> = {
+  "hund": { translation: "dog", explanation: "A dog is a four-legged animal that barks. In German, 'der Hund' is masculine. Example: Der Hund bellt laut. (The dog barks loudly.)" },
+  "katze": { translation: "cat", explanation: "A cat is a small furry pet that meows. In German, 'die Katze' is feminine. Example: Die Katze schläft. (The cat sleeps.)" },
+  "pferd": { translation: "horse", explanation: "A horse is a large animal you can ride. In German, 'das Pferd' is neuter. Example: Das Pferd galoppiert. (The horse gallops.)" },
+  "vogel": { translation: "bird", explanation: "A bird is an animal with wings that can fly. In German, 'der Vogel' is masculine. Example: Der Vogel singt. (The bird sings.)" },
+  "maus": { translation: "mouse", explanation: "A mouse is a small rodent. In German, 'die Maus' is feminine. Example: Die Maus ist klein. (The mouse is small.)" },
+  "elefant": { translation: "elephant", explanation: "An elephant is a very large animal with a trunk. In German, 'der Elefant' is masculine. Example: Der Elefant ist groß. (The elephant is big.)" },
+  "schule": { translation: "school", explanation: "A school is a place where children go to learn. In German, 'die Schule' is feminine. Example: Ich gehe in die Schule. (I go to school.)" },
+  "buch": { translation: "book", explanation: "A book contains text and pictures. In German, 'das Buch' is neuter. Plural: 'die Bücher'. Example: Das Buch ist interessant. (The book is interesting.)" },
+  "tisch": { translation: "table", explanation: "A table is a piece of furniture with a flat top. In German, 'der Tisch' is masculine. Example: Der Ball liegt auf dem Tisch. (The ball is on the table.)" },
+  "stuhl": { translation: "chair", explanation: "A chair is a seat for one person. In German, 'der Stuhl' is masculine. Example: Die Katze sitzt auf dem Stuhl. (The cat sits on the chair.)" },
+  "bleistift": { translation: "pencil", explanation: "A pencil is a writing tool. In German, 'der Bleistift' is masculine. Example: Der Bleistift liegt auf dem Tisch. (The pencil is on the table.)" },
+  "heft": { translation: "notebook", explanation: "A notebook is for writing in school. In German, 'das Heft' is neuter. Example: Das Heft ist blau. (The notebook is blue.)" },
+  "tasche": { translation: "bag", explanation: "A bag is for carrying things. In German, 'die Tasche' is feminine. Example: Die Tasche ist schwer. (The bag is heavy.)" },
+  "galoppieren": { translation: "to gallop", explanation: "Galoppieren means to gallop - a fast way horses run. Conjugation: ich galoppiere, du galoppierst, er/sie/es galoppiert. Example: Das Pferd galoppiert über die Wiese." },
+  "bellen": { translation: "to bark", explanation: "Bellen means to bark - the sound a dog makes. Conjugation: ich belle, du bellst, er/sie/es bellt. Example: Der Hund bellt laut." },
+  "schlafen": { translation: "to sleep", explanation: "Schlafen means to sleep. Conjugation: ich schlafe, du schläfst, er/sie/es schläft. Example: Die Katze schläft auf dem Sofa." },
+  "sitzen": { translation: "to sit", explanation: "Sitzen means to sit. Conjugation: ich sitze, du sitzt, er/sie/es sitzt. Example: Die Katze sitzt auf dem Stuhl." },
+  "liegen": { translation: "to lie", explanation: "Liegen means to lie down. Conjugation: ich liege, du liegst, er/sie/es liegt. Example: Der Ball liegt unter dem Tisch." },
+  "stehen": { translation: "to stand", explanation: "Stehen means to stand. Conjugation: ich stehe, du stehst, er/sie/es steht. Example: Das Buch steht neben der Lampe." },
+  "sein": { translation: "to be", explanation: "Sein is an irregular verb meaning 'to be'. Präsens: ich bin, du bist, er ist, wir sind, ihr seid, sie sind. Präteritum: ich war, du warst, er war." },
+  "haben": { translation: "to have", explanation: "Haben is an irregular verb meaning 'to have'. Präsens: ich habe, du hast, er hat, wir haben. Präteritum: ich hatte, du hattest, er hatte." },
+  "auf": { translation: "on / upon", explanation: "'Auf' means 'on top of'. It's a Wechselpräposition - uses Dativ for location, Akkusativ for movement. Example: Das Buch liegt auf dem Tisch. (The book is on the table.)" },
+  "unter": { translation: "under / below", explanation: "'Unter' means 'under' or 'below'. It's a Wechselpräposition. Example: Der Ball liegt unter dem Tisch. (The ball is under the table.)" },
+  "neben": { translation: "next to / beside", explanation: "'Neben' means 'next to' or 'beside'. It's a Wechselpräposition. Example: Das Buch steht neben der Lampe. (The book stands next to the lamp.)" },
+  "über": { translation: "over / above", explanation: "'Über' means 'over' or 'above'. It's a Wechselpräposition. Example: Das Bild hängt über dem Sofa. (The picture hangs above the sofa.)" },
+  "der": { translation: "the (masculine)", explanation: "The definite article for masculine nouns. Changes in different cases: der (Nominativ), den (Akkusativ), dem (Dativ), des (Genitiv). Examples: der Hund, der Tisch, der Apfel." },
+  "die": { translation: "the (feminine)", explanation: "The definite article for feminine nouns. Also used for all plural nouns. Examples: die Katze, die Schule, die Maus. Plural: die Hunde, die Bücher." },
+  "das": { translation: "the (neuter)", explanation: "The definite article for neuter nouns. Examples: das Buch, das Pferd, das Heft. Remember: Neuter nouns often end in -chen or -lein." },
+  "müde": { translation: "tired", explanation: "Müde is an adjective meaning 'tired'. Example: Ich bin müde. (I am tired.) Die Kinder waren müde. (The children were tired.)" },
+  "glücklich": { translation: "happy", explanation: "Glücklich is an adjective meaning 'happy'. Example: Sie sind glücklich. (They are happy.)" },
+};
+
 export default function TranslationWidget({ onTranslate, onExplain, variant = "floating" }: TranslationWidgetProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [inputText, setInputText] = useState("");
@@ -30,14 +98,8 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
         const result = await onTranslate(inputText, direction);
         setTranslatedText(result);
       } else {
-        await new Promise(resolve => setTimeout(resolve, 500));
-        const mockTranslations: Record<string, string> = {
-          "hund": "dog", "katze": "cat", "haus": "house", "schule": "school",
-          "buch": "book", "tisch": "table", "stuhl": "chair", "apfel": "apple",
-          "dog": "Hund", "cat": "Katze", "house": "Haus", "school": "Schule",
-          "book": "Buch", "table": "Tisch", "chair": "Stuhl", "apple": "Apfel",
-        };
-        const key = inputText.toLowerCase();
+        await new Promise(resolve => setTimeout(resolve, 300));
+        const key = inputText.toLowerCase().trim();
         setTranslatedText(mockTranslations[key] || `[${direction === "de-en" ? "EN" : "DE"}] ${inputText}`);
       }
     } finally {
@@ -55,21 +117,17 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
         setTranslatedText(result.translation);
         setExplanation(result.explanation);
       } else {
-        await new Promise(resolve => setTimeout(resolve, 700));
-        const mockExplanations: Record<string, { translation: string; explanation: string }> = {
-          "hund": { translation: "dog", explanation: "A dog is a four-legged animal that barks. In German, 'der Hund' is masculine." },
-          "schule": { translation: "school", explanation: "A school is a place where children go to learn. In German, 'die Schule' is feminine." },
-          "buch": { translation: "book", explanation: "A book contains text and pictures. In German, 'das Buch' is neuter. Plural: 'die Bücher'." },
-          "auf": { translation: "on / upon", explanation: "'Auf' means 'on top of'. Example: 'Das Buch liegt auf dem Tisch' (The book is on the table)." },
-          "der": { translation: "the (masculine)", explanation: "The definite article for masculine nouns. Examples: der Hund, der Tisch, der Apfel." },
-        };
-        const key = inputText.toLowerCase();
+        await new Promise(resolve => setTimeout(resolve, 400));
+        const key = inputText.toLowerCase().trim();
         if (mockExplanations[key]) {
           setTranslatedText(mockExplanations[key].translation);
           setExplanation(mockExplanations[key].explanation);
+        } else if (mockTranslations[key]) {
+          setTranslatedText(mockTranslations[key]);
+          setExplanation(`Translation found. Try words like: Hund, Katze, Pferd, galoppieren, sein, haben, auf, unter, der, die, das for detailed explanations.`);
         } else {
           setTranslatedText(`[EN] ${inputText}`);
-          setExplanation(`Try: Hund, Schule, Buch, auf, der`);
+          setExplanation(`Word not in dictionary. Try: Hund, Katze, Pferd, galoppieren, schlafen, auf, unter, neben, der, die, das`);
         }
       }
     } finally {
@@ -90,118 +148,7 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
     setExplanation("");
   };
 
-  // Floating collapsed button (for exercise pages)
-  if (variant === "floating" && !isExpanded) {
-    return (
-      <Button
-        onClick={() => setIsExpanded(true)}
-        className="fixed top-20 right-4 z-50 h-10 gap-2 shadow-md"
-        size="sm"
-        data-testid="button-translation-expand"
-      >
-        <BookOpen className="h-4 w-4" />
-        <span>Wörterbuch</span>
-      </Button>
-    );
-  }
-
-  // Floating expanded card (for exercise pages)
-  if (variant === "floating" && isExpanded) {
-    return (
-      <Card className="fixed top-20 right-4 z-50 w-72 shadow-lg" data-testid="card-translation-widget">
-        <CardHeader className="py-3 px-4">
-          <div className="flex items-center justify-between gap-2">
-            <div className="flex items-center gap-2">
-              <BookOpen className="h-4 w-4 text-primary" />
-              <CardTitle className="text-sm">Wörterbuch</CardTitle>
-            </div>
-            <Button variant="ghost" size="icon" className="h-7 w-7" onClick={() => setIsExpanded(false)}>
-              <X className="h-4 w-4" />
-            </Button>
-          </div>
-        </CardHeader>
-        <CardContent className="px-4 pb-4 pt-0 space-y-3">
-          <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "translate" | "explain")}>
-            <TabsList className="grid w-full grid-cols-2 h-8">
-              <TabsTrigger value="translate" className="text-xs" data-testid="tab-translate">Übersetzen</TabsTrigger>
-              <TabsTrigger value="explain" className="text-xs" data-testid="tab-explain">Erkläre mir</TabsTrigger>
-            </TabsList>
-
-            <TabsContent value="translate" className="space-y-3 mt-3">
-              <div className="flex items-center justify-center gap-1 text-xs">
-                <span className="w-14 text-center">{direction === "de-en" ? "DE" : "EN"}</span>
-                <Button variant="ghost" size="icon" className="h-6 w-6" onClick={toggleDirection}>
-                  <ArrowRightLeft className="h-3 w-3" />
-                </Button>
-                <span className="w-14 text-center">{direction === "de-en" ? "EN" : "DE"}</span>
-              </div>
-              <div className="relative">
-                <Input
-                  placeholder={direction === "de-en" ? "Deutsch..." : "English..."}
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleTranslate()}
-                  className="pr-7 h-9 text-sm"
-                  data-testid="input-translation-text"
-                />
-                {inputText && (
-                  <Button variant="ghost" size="icon" className="absolute right-0.5 top-1/2 -translate-y-1/2 h-6 w-6" onClick={clearAll}>
-                    <X className="h-3 w-3" />
-                  </Button>
-                )}
-              </div>
-              <Button onClick={handleTranslate} className="w-full h-8 text-sm" disabled={!inputText.trim() || isLoading} data-testid="button-translate">
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Übersetzen"}
-              </Button>
-              {translatedText && (
-                <div className="p-3 bg-muted rounded-md" data-testid="text-translation-result">
-                  <p className="text-xs text-muted-foreground">Übersetzung</p>
-                  <p className="text-base font-medium">{translatedText}</p>
-                </div>
-              )}
-            </TabsContent>
-
-            <TabsContent value="explain" className="space-y-3 mt-3">
-              <div className="relative">
-                <Input
-                  placeholder="Deutsches Wort..."
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  onKeyDown={(e) => e.key === "Enter" && handleExplain()}
-                  className="pr-7 h-9 text-sm"
-                  data-testid="input-explain-text"
-                />
-                {inputText && (
-                  <Button variant="ghost" size="icon" className="absolute right-0.5 top-1/2 -translate-y-1/2 h-6 w-6" onClick={clearAll}>
-                    <X className="h-3 w-3" />
-                  </Button>
-                )}
-              </div>
-              <Button onClick={handleExplain} className="w-full h-8 text-sm" disabled={!inputText.trim() || isLoading} data-testid="button-explain">
-                {isLoading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Erkläre mir"}
-              </Button>
-              {translatedText && (
-                <div className="space-y-2">
-                  <div className="p-2 bg-primary/10 rounded-md" data-testid="text-explain-translation">
-                    <p className="text-xs text-muted-foreground">Übersetzung</p>
-                    <p className="text-base font-medium">{translatedText}</p>
-                  </div>
-                  {explanation && (
-                    <div className="p-2 bg-muted rounded-md" data-testid="text-explain-explanation">
-                      <p className="text-xs text-muted-foreground">Erklärung</p>
-                      <p className="text-xs leading-relaxed">{explanation}</p>
-                    </div>
-                  )}
-                </div>
-              )}
-            </TabsContent>
-          </Tabs>
-        </CardContent>
-      </Card>
-    );
-  }
-
-  // Inline variant (for home page - embedded in layout)
+  // Inline variant (for home page and exercise pages - embedded in layout)
   return (
     <div className="w-full" data-testid="widget-translation-inline">
       {!isExpanded ? (

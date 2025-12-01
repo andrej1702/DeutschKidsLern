@@ -110,28 +110,58 @@ export default function Exercise() {
     setShowCompletion(true);
   };
 
+  const fillSentenceWithAnswer = (sentence: string, answer: string): string => {
+    return sentence.replace("_____", answer);
+  };
+
   const handleDownloadPdf = async () => {
     setIsGeneratingPdf(true);
     await new Promise(resolve => setTimeout(resolve, 1500));
     
+    const exerciseResults = results.map((r, i) => {
+      const exercise = chapterData.exercises.find(ex => ex.id === r.exerciseId);
+      if (!exercise) return `${i + 1}. Nicht gefunden`;
+      
+      const filledSentence = fillSentenceWithAnswer(exercise.sentence, r.userAnswer);
+      const correctSentence = fillSentenceWithAnswer(exercise.sentence, exercise.correctAnswer);
+      const status = r.isCorrect ? "✓ Richtig" : "✗ Falsch";
+      
+      if (r.isCorrect) {
+        return `${i + 1}. ${filledSentence}\n   ${status}`;
+      } else {
+        return `${i + 1}. ${filledSentence}\n   ${status} - Richtig wäre: ${correctSentence}`;
+      }
+    }).join("\n\n");
+    
     const pdfContent = `
-DeutschLern - Übungsergebnisse
-==============================
+KidsGoGerman - Übungsergebnisse
+================================
 
 Thema: ${topicTitle}
 Kapitel: ${chapterData.chapterTitle}
+Datum: ${new Date().toLocaleDateString("de-DE")}
 
-Ergebnisse:
-${results.map((r, i) => `${i + 1}. Deine Antwort: "${r.userAnswer}" - ${r.isCorrect ? "Richtig" : "Falsch"}`).join("\n")}
+════════════════════════════════
+DEINE ÜBUNGEN
+════════════════════════════════
 
-Richtig: ${results.filter(r => r.isCorrect).length} von ${results.length}
+${exerciseResults}
+
+════════════════════════════════
+ZUSAMMENFASSUNG
+════════════════════════════════
+
+Richtig: ${results.filter(r => r.isCorrect).length} von ${results.length} Aufgaben
+Prozent: ${Math.round((results.filter(r => r.isCorrect).length / results.length) * 100)}%
+
+${results.filter(r => r.isCorrect).length === results.length ? "🎉 Super! Alles richtig!" : "Weiter üben - du schaffst das!"}
     `.trim();
     
-    const blob = new Blob([pdfContent], { type: "text/plain" });
+    const blob = new Blob([pdfContent], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `DeutschLern_${topic}_Kapitel${chapter}.txt`;
+    a.download = `KidsGoGerman_${topic}_Kapitel${chapter}.txt`;
     a.click();
     URL.revokeObjectURL(url);
     
