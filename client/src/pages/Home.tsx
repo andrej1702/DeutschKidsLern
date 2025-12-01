@@ -1,0 +1,84 @@
+import { useLocation } from "wouter";
+import TopicCard from "@/components/TopicCard";
+import TranslationWidget from "@/components/TranslationWidget";
+
+// todo: remove mock functionality
+const mockTopics = [
+  {
+    id: "articles",
+    title: "Artikel lernen",
+    description: "Lerne der, die, das - bestimmte und unbestimmte Artikel für 500 wichtige Wörter",
+    icon: "articles" as const,
+    progress: 35,
+    totalChapters: 10,
+    completedChapters: 3,
+  },
+  {
+    id: "prepositions",
+    title: "Präpositionen",
+    description: "Im, auf, in, um - lerne die richtigen Präpositionen im Kontext zu benutzen",
+    icon: "prepositions" as const,
+    progress: 0,
+    totalChapters: 8,
+    completedChapters: 0,
+  },
+  {
+    id: "verbs",
+    title: "Verben konjugieren",
+    description: "Konjugiere Verben in Präsens, Präteritum, Perfekt und Zukunft",
+    icon: "verbs" as const,
+    progress: 60,
+    totalChapters: 12,
+    completedChapters: 7,
+  },
+];
+
+export default function Home() {
+  const [, setLocation] = useLocation();
+
+  return (
+    <div className="min-h-screen">
+      <TranslationWidget />
+      
+      <section className="py-12 px-4 bg-gradient-to-b from-primary/5 to-background">
+        <div className="max-w-6xl mx-auto text-center">
+          <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-hero-title">
+            Lerne Deutsch spielend!
+          </h1>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-description">
+            Wähle ein Thema und starte mit den Übungen. 
+            Du kannst die Kapitel in beliebiger Reihenfolge bearbeiten.
+          </p>
+        </div>
+      </section>
+
+      <section className="py-12 px-4">
+        <div className="max-w-6xl mx-auto">
+          <h2 className="text-2xl font-semibold mb-8 text-center">Wähle dein Thema</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {mockTopics.map((topic) => (
+              <TopicCard
+                key={topic.id}
+                title={topic.title}
+                description={topic.description}
+                icon={topic.icon}
+                progress={topic.progress}
+                totalChapters={topic.totalChapters}
+                completedChapters={topic.completedChapters}
+                onClick={() => setLocation(`/topic/${topic.id}`)}
+              />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-8 px-4 bg-muted/30">
+        <div className="max-w-6xl mx-auto text-center">
+          <p className="text-sm text-muted-foreground">
+            Der Übersetzer ist immer oben rechts erreichbar - klicke auf das Symbol!
+          </p>
+        </div>
+      </section>
+    </div>
+  );
+}
