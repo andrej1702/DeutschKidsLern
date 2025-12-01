@@ -58,7 +58,12 @@ export default function Home() {
 
       <section className="py-8 px-4">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-2xl font-semibold mb-8 text-center">Wähle dein Thema</h2>
+          <div className="relative inline-flex w-full justify-center mb-8">
+            <div className="absolute inset-0 flex justify-center items-center">
+              <div className="w-80 h-16 bg-gray-300/40 dark:bg-gray-600/30 rounded-full blur-xl"></div>
+            </div>
+            <h2 className="text-2xl font-semibold text-center relative z-10">Wähle dein Thema</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {mockTopics.map((topic) => (
               <TopicCard
