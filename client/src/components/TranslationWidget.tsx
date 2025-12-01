@@ -155,7 +155,7 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
         <Button
           onClick={() => setIsExpanded(true)}
           variant="outline"
-          className="w-full h-12 gap-2 bg-gray-500/50 dark:bg-gray-600/50 border-gray-400 dark:border-gray-500 text-foreground"
+          className="w-full h-12 gap-2 bg-gray-400/20 dark:bg-gray-600/50 border-gray-300 dark:border-gray-500 text-foreground"
           data-testid="button-translation-expand-inline"
         >
           <BookOpen className="h-5 w-5" />
