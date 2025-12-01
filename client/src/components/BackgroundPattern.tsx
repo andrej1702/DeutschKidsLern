@@ -1,8 +1,8 @@
 export default function BackgroundPattern() {
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.03] dark:opacity-[0.04]">
+    <div className="fixed inset-0 pointer-events-none z-0 opacity-[0.04] dark:opacity-[0.08]">
       <svg
-        className="w-full h-full"
+        className="w-full h-full text-foreground"
         xmlns="http://www.w3.org/2000/svg"
         viewBox="0 0 1200 800"
         preserveAspectRatio="xMidYMid slice"

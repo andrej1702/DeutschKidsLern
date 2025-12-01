@@ -7,7 +7,7 @@ import Breadcrumb from "@/components/Breadcrumb";
 
 const exerciseData: Record<string, Record<number, {
   chapterTitle: string;
-  exercises: { id: number; sentence: string; blankPosition: number; correctAnswer: string; hint?: string }[];
+  exercises: { id: number; sentence: string; blankPosition: number; correctAnswer: string; alternatives?: string[]; hint?: string }[];
   exampleExercise: { id: number; sentence: string; blankPosition: number; correctAnswer: string };
   exampleAnswer: string;
   exampleExplanation: string;
@@ -44,15 +44,15 @@ const exerciseData: Record<string, Record<number, {
     1: {
       chapterTitle: "Wo ist was? (auf, unter, neben)",
       exercises: [
-        { id: 1, sentence: "Die Katze sitzt _____ dem Stuhl.", blankPosition: 3, correctAnswer: "auf", hint: "'Auf' - oben auf einer Oberfläche" },
-        { id: 2, sentence: "Der Ball liegt _____ dem Tisch.", blankPosition: 3, correctAnswer: "unter", hint: "'Unter' - darunter, nicht sichtbar von oben" },
-        { id: 3, sentence: "Das Buch steht _____ der Lampe.", blankPosition: 3, correctAnswer: "neben", hint: "'Neben' - links oder rechts davon" },
-        { id: 4, sentence: "Ich sitze _____ einem Pferd.", blankPosition: 2, correctAnswer: "auf", hint: "'Auf' - oben drauf" },
-        { id: 5, sentence: "Die Schuhe stehen _____ dem Bett.", blankPosition: 3, correctAnswer: "unter", hint: "'Unter' - darunter" },
+        { id: 1, sentence: "Die Katze sitzt _____ dem Stuhl.", blankPosition: 3, correctAnswer: "auf", alternatives: ["unter", "neben"], hint: "Alle Ortsangaben sind hier möglich: auf, unter, neben" },
+        { id: 2, sentence: "Der Ball liegt _____ dem Tisch.", blankPosition: 3, correctAnswer: "auf", alternatives: ["unter", "neben"], hint: "Alle Ortsangaben sind hier möglich: auf, unter, neben" },
+        { id: 3, sentence: "Das Buch steht _____ der Lampe.", blankPosition: 3, correctAnswer: "neben", alternatives: ["auf", "unter"], hint: "Alle Ortsangaben sind hier möglich: auf, unter, neben" },
+        { id: 4, sentence: "Das Bild hängt _____ dem Sofa.", blankPosition: 3, correctAnswer: "über", alternatives: ["neben"], hint: "'Über' oder 'neben' sind möglich" },
+        { id: 5, sentence: "Die Schuhe stehen _____ dem Bett.", blankPosition: 3, correctAnswer: "unter", alternatives: ["neben"], hint: "'Unter' oder 'neben' sind möglich" },
       ],
       exampleExercise: { id: 0, sentence: "Die Tasse steht _____ dem Tisch.", blankPosition: 3, correctAnswer: "auf" },
       exampleAnswer: "auf",
-      exampleExplanation: "'Auf' benutzen wir, wenn etwas oben auf einer Oberfläche ist.",
+      exampleExplanation: "'Auf', 'unter' oder 'neben' - je nachdem wo die Tasse ist. Hier: auf dem Tisch.",
     },
   },
   verbs: {
@@ -145,8 +145,6 @@ Richtig: ${results.filter(r => r.isCorrect).length} von ${results.length}
 
   return (
     <div className="min-h-screen pb-8">
-      <TranslationWidget variant="floating" />
-      
       <div className="max-w-6xl mx-auto px-4 py-4">
         <Breadcrumb items={[
           { label: topicTitle, href: `/topic/${topic}` },
@@ -166,6 +164,10 @@ Richtig: ${results.filter(r => r.isCorrect).length} von ${results.length}
         timerEnabled={false}
         timerSeconds={30}
       />
+
+      <div className="max-w-2xl mx-auto px-4 mt-8">
+        <TranslationWidget variant="inline" />
+      </div>
 
       <CompletionModal
         isOpen={showCompletion}

@@ -50,7 +50,25 @@ export default function ExerciseContainer({
 
   const currentExercise = exercises[currentIndex];
   const progress = ((currentIndex + 1) / exercises.length) * 100;
-  const isCorrect = userAnswer.toLowerCase().trim() === currentExercise.correctAnswer.toLowerCase();
+  
+  const checkAnswer = (answer: string, exercise: Exercise): boolean => {
+    const normalizedAnswer = answer.toLowerCase().trim();
+    const correctAnswers = [exercise.correctAnswer.toLowerCase()];
+    if (exercise.alternatives) {
+      correctAnswers.push(...exercise.alternatives.map(a => a.toLowerCase()));
+    }
+    return correctAnswers.includes(normalizedAnswer);
+  };
+  
+  const isCorrect = checkAnswer(userAnswer, currentExercise);
+  
+  const getAllCorrectAnswers = (exercise: Exercise): string => {
+    const answers = [exercise.correctAnswer];
+    if (exercise.alternatives) {
+      answers.push(...exercise.alternatives);
+    }
+    return answers.join(", ");
+  };
 
   useEffect(() => {
     if (showTimer && !isSubmitted) {
@@ -218,7 +236,7 @@ export default function ExerciseContainer({
               </div>
               {!isCorrect && (
                 <p className="text-sm">
-                  Die richtige Antwort ist: <strong>{currentExercise.correctAnswer}</strong>
+                  Richtige Antworten: <strong>{getAllCorrectAnswers(currentExercise)}</strong>
                 </p>
               )}
               {currentExercise.hint && (

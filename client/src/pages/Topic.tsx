@@ -64,8 +64,6 @@ export default function Topic() {
 
   return (
     <div className="min-h-screen">
-      <TranslationWidget variant="floating" />
-      
       <div className="max-w-6xl mx-auto px-4 py-6">
         <div className="mb-6">
           <Breadcrumb items={[{ label: topic.title }]} />
@@ -104,6 +102,10 @@ export default function Topic() {
               onClick={() => setLocation(`/topic/${topicId}/chapter/${chapter.id}`)}
             />
           ))}
+        </div>
+
+        <div className="mt-8 max-w-2xl mx-auto">
+          <TranslationWidget variant="inline" />
         </div>
       </div>
     </div>
