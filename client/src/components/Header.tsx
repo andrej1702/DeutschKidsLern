@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { BookOpen, Moon, Sun } from "lucide-react";
+import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react";
 
 interface HeaderProps {
@@ -30,10 +30,15 @@ export default function Header({ showTranslationWidget = true }: HeaderProps) {
     <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container flex h-14 items-center justify-between gap-4 px-4 mx-auto max-w-6xl">
         <a href="/" className="flex items-center gap-2" data-testid="link-home">
-          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-            <BookOpen className="w-5 h-5 text-primary-foreground" />
+          <div className="flex items-center gap-0.5">
+            <span className="text-xl font-bold text-red-500">K</span>
+            <span className="text-xl font-bold text-orange-500">i</span>
+            <span className="text-xl font-bold text-yellow-500">d</span>
+            <span className="text-xl font-bold text-green-500">s</span>
+            <span className="text-xl font-bold text-blue-500">G</span>
+            <span className="text-xl font-bold text-indigo-500">o</span>
+            <span className="text-xl font-bold text-foreground">German</span>
           </div>
-          <span className="font-semibold text-lg hidden sm:inline">DeutschLern</span>
         </a>
         
         <div className="flex items-center gap-2">

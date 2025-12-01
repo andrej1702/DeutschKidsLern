@@ -40,10 +40,18 @@ export default function Home() {
       <section className="py-12 px-4 bg-gradient-to-b from-primary/5 to-transparent">
         <div className="max-w-6xl mx-auto text-center">
           <h1 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-hero-title">
-            Lerne Deutsch spielend!
+            Willkommen bei{" "}
+            <span className="text-red-500">K</span>
+            <span className="text-orange-500">i</span>
+            <span className="text-yellow-500">d</span>
+            <span className="text-green-500">s</span>
+            <span className="text-blue-500">G</span>
+            <span className="text-indigo-500">o</span>
+            <span>German</span>
+            ! 🇩🇪
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-description">
-            Wähle ein Thema und starte mit den Übungen. 
+            Lerne Deutsch spielend! Wähle ein Thema und starte mit den Übungen. 
             Du kannst die Kapitel in beliebiger Reihenfolge bearbeiten.
           </p>
         </div>
