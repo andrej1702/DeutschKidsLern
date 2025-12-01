@@ -22,7 +22,7 @@ const iconMap: Record<string, LucideIcon> = {
 const colorMap: Record<string, string> = {
   articles: "bg-primary/10 text-primary",
   prepositions: "bg-secondary/10 text-secondary",
-  verbs: "bg-accent/10 text-accent-foreground",
+  verbs: "bg-violet-500/20 text-violet-700 dark:bg-violet-400/20 dark:text-violet-300",
 };
 
 export default function TopicCard({

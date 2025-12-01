@@ -205,7 +205,7 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
                         value={inputText}
                         onChange={(e) => setInputText(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleTranslate()}
-                        className="pr-8"
+                        className="pr-8 bg-gray-100 dark:bg-gray-800"
                         data-testid="input-translation-text-inline"
                       />
                       {inputText && (
@@ -238,7 +238,7 @@ export default function TranslationWidget({ onTranslate, onExplain, variant = "f
                       value={inputText}
                       onChange={(e) => setInputText(e.target.value)}
                       onKeyDown={(e) => e.key === "Enter" && handleExplain()}
-                      className="pr-8"
+                      className="pr-8 bg-gray-100 dark:bg-gray-800"
                       data-testid="input-explain-text-inline"
                     />
                     {inputText && (

@@ -47,8 +47,7 @@ export default function Home() {
             <span className="text-green-500">s</span>
             <span className="text-blue-500">G</span>
             <span className="text-indigo-500">o</span>
-            <span>German</span>
-            ! 🇩🇪
+            <span>German</span>!
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-description">
             Lerne Deutsch spielend! Wähle ein Thema und starte mit den Übungen. 
