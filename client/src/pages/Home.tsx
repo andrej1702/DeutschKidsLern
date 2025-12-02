@@ -36,7 +36,7 @@ export default function Home() {
   const [, setLocation] = useLocation();
 
   const subtitleLine1 = "Lerne Deutsch spielend! Wähle ein Thema und starte mit den Übungen.";
-  const subtitleLine2 = "Du kannst die Kapitel in beliebiger Reihenfolge bearbeiten.";
+  const subtitleLine2 = "Danach entscheidest Du selbst, welches Thema als Nächstes dran ist.";
 
   return (
     <div className="min-h-screen">
