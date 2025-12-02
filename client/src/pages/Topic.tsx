@@ -4,54 +4,55 @@ import { Button } from "@/components/ui/button";
 import ChapterCard from "@/components/ChapterCard";
 import Breadcrumb from "@/components/Breadcrumb";
 import TranslationWidget from "@/components/TranslationWidget";
+import { useChapterProgress } from "@/hooks/useChapterProgress";
 
-const topicData: Record<string, { title: string; description: string; chapters: { id: number; title: string; isCompleted: boolean; completionPercent: number; exerciseCount: number }[] }> = {
+const topicData: Record<string, { title: string; description: string; chapters: { id: number; title: string; exerciseCount: number }[] }> = {
   articles: {
     title: "Artikel lernen",
     description: "Lerne der, die, das für die wichtigsten 500 Wörter",
     chapters: [
-      { id: 1, title: "Tiere - der, die, das", isCompleted: true, completionPercent: 100, exerciseCount: 15 },
-      { id: 2, title: "Essen und Trinken", isCompleted: true, completionPercent: 80, exerciseCount: 20 },
-      { id: 3, title: "Kleidung", isCompleted: true, completionPercent: 100, exerciseCount: 18 },
-      { id: 4, title: "Schulsachen", isCompleted: false, completionPercent: 0, exerciseCount: 12 },
-      { id: 5, title: "Familie", isCompleted: false, completionPercent: 0, exerciseCount: 10 },
-      { id: 6, title: "Möbel und Haus", isCompleted: false, completionPercent: 0, exerciseCount: 22 },
-      { id: 7, title: "Körperteile", isCompleted: false, completionPercent: 0, exerciseCount: 16 },
-      { id: 8, title: "Natur", isCompleted: false, completionPercent: 0, exerciseCount: 18 },
-      { id: 9, title: "Berufe", isCompleted: false, completionPercent: 0, exerciseCount: 14 },
-      { id: 10, title: "Verkehrsmittel", isCompleted: false, completionPercent: 0, exerciseCount: 12 },
+      { id: 1, title: "Tiere - der, die, das", exerciseCount: 12 },
+      { id: 2, title: "Essen und Trinken", exerciseCount: 12 },
+      { id: 3, title: "Kleidung", exerciseCount: 12 },
+      { id: 4, title: "Schulsachen", exerciseCount: 12 },
+      { id: 5, title: "Familie", exerciseCount: 12 },
+      { id: 6, title: "Möbel und Haus", exerciseCount: 12 },
+      { id: 7, title: "Körperteile", exerciseCount: 12 },
+      { id: 8, title: "Natur", exerciseCount: 12 },
+      { id: 9, title: "Berufe", exerciseCount: 12 },
+      { id: 10, title: "Verkehrsmittel", exerciseCount: 12 },
     ],
   },
   prepositions: {
     title: "Präpositionen",
     description: "Lerne im, auf, in, um und mehr richtig zu benutzen",
     chapters: [
-      { id: 1, title: "Wo ist was? (auf, unter, neben)", isCompleted: false, completionPercent: 0, exerciseCount: 15 },
-      { id: 2, title: "Im Haus (in, an, auf)", isCompleted: false, completionPercent: 0, exerciseCount: 18 },
-      { id: 3, title: "In der Stadt (durch, um, entlang)", isCompleted: false, completionPercent: 0, exerciseCount: 16 },
-      { id: 4, title: "Zeit (vor, nach, während)", isCompleted: false, completionPercent: 0, exerciseCount: 14 },
-      { id: 5, title: "Bewegung (zu, von, nach)", isCompleted: false, completionPercent: 0, exerciseCount: 20 },
-      { id: 6, title: "Mit wem? (mit, ohne, für)", isCompleted: false, completionPercent: 0, exerciseCount: 12 },
-      { id: 7, title: "Wechselpräpositionen", isCompleted: false, completionPercent: 0, exerciseCount: 22 },
-      { id: 8, title: "Gemischte Übungen", isCompleted: false, completionPercent: 0, exerciseCount: 25 },
+      { id: 1, title: "Wo ist was? (auf, unter, neben)", exerciseCount: 12 },
+      { id: 2, title: "Im Haus (in, an, auf)", exerciseCount: 12 },
+      { id: 3, title: "In der Stadt (durch, um, entlang)", exerciseCount: 12 },
+      { id: 4, title: "Zeit (vor, nach, während)", exerciseCount: 12 },
+      { id: 5, title: "Bewegung (zu, von, nach)", exerciseCount: 12 },
+      { id: 6, title: "Mit wem? (mit, ohne, für)", exerciseCount: 12 },
+      { id: 7, title: "Wechselpräpositionen", exerciseCount: 12 },
+      { id: 8, title: "Gemischte Übungen", exerciseCount: 12 },
     ],
   },
   verbs: {
     title: "Verben konjugieren",
     description: "Konjugiere Verben in allen wichtigen Zeitformen",
     chapters: [
-      { id: 1, title: "Präsens - sein und haben", isCompleted: true, completionPercent: 100, exerciseCount: 12 },
-      { id: 2, title: "Präsens - regelmäßige Verben", isCompleted: true, completionPercent: 60, exerciseCount: 20 },
-      { id: 3, title: "Präsens - unregelmäßige Verben", isCompleted: true, completionPercent: 100, exerciseCount: 18 },
-      { id: 4, title: "Präsens - Modalverben", isCompleted: true, completionPercent: 75, exerciseCount: 15 },
-      { id: 5, title: "Perfekt - haben", isCompleted: true, completionPercent: 100, exerciseCount: 16 },
-      { id: 6, title: "Perfekt - sein", isCompleted: true, completionPercent: 100, exerciseCount: 14 },
-      { id: 7, title: "Perfekt - gemischt", isCompleted: true, completionPercent: 90, exerciseCount: 20 },
-      { id: 8, title: "Präteritum - sein und haben", isCompleted: false, completionPercent: 0, exerciseCount: 12 },
-      { id: 9, title: "Präteritum - regelmäßig", isCompleted: false, completionPercent: 0, exerciseCount: 18 },
-      { id: 10, title: "Präteritum - unregelmäßig", isCompleted: false, completionPercent: 0, exerciseCount: 20 },
-      { id: 11, title: "Futur I", isCompleted: false, completionPercent: 0, exerciseCount: 15 },
-      { id: 12, title: "Alle Zeiten gemischt", isCompleted: false, completionPercent: 0, exerciseCount: 25 },
+      { id: 1, title: "Präsens - sein und haben", exerciseCount: 12 },
+      { id: 2, title: "Präsens - regelmäßige Verben", exerciseCount: 12 },
+      { id: 3, title: "Präsens - unregelmäßige Verben", exerciseCount: 12 },
+      { id: 4, title: "Präsens - Modalverben", exerciseCount: 12 },
+      { id: 5, title: "Perfekt - haben", exerciseCount: 12 },
+      { id: 6, title: "Perfekt - sein", exerciseCount: 12 },
+      { id: 7, title: "Perfekt - gemischt", exerciseCount: 12 },
+      { id: 8, title: "Präteritum - sein und haben", exerciseCount: 12 },
+      { id: 9, title: "Präteritum - regelmäßig", exerciseCount: 12 },
+      { id: 10, title: "Präteritum - unregelmäßig", exerciseCount: 12 },
+      { id: 11, title: "Futur I", exerciseCount: 12 },
+      { id: 12, title: "Alle Zeiten gemischt", exerciseCount: 12 },
     ],
   },
 };
@@ -59,8 +60,10 @@ const topicData: Record<string, { title: string; description: string; chapters: 
 export default function Topic() {
   const { topicId } = useParams<{ topicId: string }>();
   const [, setLocation] = useLocation();
+  const { getTopicProgress } = useChapterProgress();
   
   const topic = topicData[topicId || ""] || topicData.articles;
+  const topicProgress = getTopicProgress(topicId || "articles");
 
   return (
     <div className="min-h-screen">
@@ -92,17 +95,20 @@ export default function Topic() {
         </div>
 
         <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {topic.chapters.map((chapter) => (
-            <ChapterCard
-              key={chapter.id}
-              chapterNumber={chapter.id}
-              title={chapter.title}
-              isCompleted={chapter.isCompleted}
-              completionPercent={chapter.completionPercent}
-              exerciseCount={chapter.exerciseCount}
-              onClick={() => setLocation(`/topic/${topicId}/chapter/${chapter.id}`)}
-            />
-          ))}
+          {topic.chapters.map((chapter) => {
+            const progress = topicProgress[chapter.id];
+            return (
+              <ChapterCard
+                key={chapter.id}
+                chapterNumber={chapter.id}
+                title={chapter.title}
+                isCompleted={progress?.isCompleted || false}
+                completionPercent={progress?.completionPercent || 0}
+                exerciseCount={chapter.exerciseCount}
+                onClick={() => setLocation(`/topic/${topicId}/chapter/${chapter.id}`)}
+              />
+            );
+          })}
         </div>
 
         <div className="mt-8 max-w-2xl mx-auto">

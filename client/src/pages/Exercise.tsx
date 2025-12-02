@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation, useParams } from "wouter";
 import ExerciseContainer from "@/components/ExerciseContainer";
 import CompletionModal from "@/components/CompletionModal";
 import TranslationWidget from "@/components/TranslationWidget";
 import Breadcrumb from "@/components/Breadcrumb";
+import { useChapterProgress } from "@/hooks/useChapterProgress";
 
 const exerciseData: Record<string, Record<number, {
   chapterTitle: string;
@@ -422,6 +423,7 @@ export default function Exercise() {
   const [showCompletion, setShowCompletion] = useState(false);
   const [results, setResults] = useState<{ exerciseId: number; userAnswer: string; isCorrect: boolean }[]>([]);
   const [isGeneratingPdf, setIsGeneratingPdf] = useState(false);
+  const { recordCompletion } = useChapterProgress();
 
   const topic = topicId || "articles";
   const chapter = parseInt(chapterId || "1");
@@ -433,6 +435,10 @@ export default function Exercise() {
   const handleComplete = (exerciseResults: { exerciseId: number; userAnswer: string; isCorrect: boolean }[]) => {
     setResults(exerciseResults);
     setShowCompletion(true);
+    
+    const total = exerciseResults.length;
+    const correct = exerciseResults.filter(r => r.isCorrect).length;
+    recordCompletion(topic, chapter, total, correct);
   };
 
   const fillSentenceWithAnswer = (sentence: string, answer: string): string => {
