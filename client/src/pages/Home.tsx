@@ -63,7 +63,8 @@ function ColorfulText({ text }: { text: string }) {
 export default function Home() {
   const [, setLocation] = useLocation();
 
-  const subtitleText = "Lerne Deutsch spielend! Wähle ein Thema und starte mit den Übungen. Du kannst die Kapitel in beliebiger Reihenfolge bearbeiten.";
+  const subtitleLine1 = "Lerne Deutsch spielend! Wähle ein Thema und starte mit den Übungen.";
+  const subtitleLine2 = "Du kannst die Kapitel in beliebiger Reihenfolge bearbeiten.";
 
   return (
     <div className="min-h-screen">
@@ -80,7 +81,9 @@ export default function Home() {
             <span>German</span>!
           </h1>
           <p className="text-lg max-w-2xl mx-auto font-medium" data-testid="text-hero-description">
-            <ColorfulText text={subtitleText} />
+            <ColorfulText text={subtitleLine1} />
+            <br />
+            <ColorfulText text={subtitleLine2} />
           </p>
         </div>
       </section>
