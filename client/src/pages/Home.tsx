@@ -75,7 +75,7 @@ export default function Home() {
             <span className="text-red-500">K</span>
             <span className="text-orange-500">i</span>
             <span className="text-yellow-500">d</span>
-            <span className="text-green-500">s</span>
+            <span className="text-yellow-300">s</span>
             <span className="text-blue-500">G</span>
             <span className="text-indigo-500">o</span>
             <span>German</span>!
