@@ -32,34 +32,6 @@ const mockTopics = [
   },
 ];
 
-const lightColors = [
-  "text-red-400", "text-orange-400", "text-amber-400", "text-yellow-400",
-  "text-lime-400", "text-green-400", "text-emerald-400", "text-teal-400",
-  "text-cyan-400", "text-sky-400", "text-blue-400", "text-indigo-400",
-  "text-violet-400", "text-purple-400", "text-fuchsia-400", "text-pink-400",
-  "text-rose-400",
-];
-
-function ColorfulText({ text }: { text: string }) {
-  let colorIndex = 0;
-  return (
-    <>
-      {text.split("").map((char, i) => {
-        if (char === " " || char === "." || char === "!" || char === ",") {
-          return <span key={i}>{char}</span>;
-        }
-        const color = lightColors[colorIndex % lightColors.length];
-        colorIndex++;
-        return (
-          <span key={i} className={color}>
-            {char}
-          </span>
-        );
-      })}
-    </>
-  );
-}
-
 export default function Home() {
   const [, setLocation] = useLocation();
 
@@ -80,10 +52,10 @@ export default function Home() {
             <span className="text-indigo-500">o</span>
             <span>German</span>!
           </h1>
-          <p className="text-lg max-w-2xl mx-auto font-medium" data-testid="text-hero-description">
-            <ColorfulText text={subtitleLine1} />
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-description">
+            {subtitleLine1}
             <br />
-            <ColorfulText text={subtitleLine2} />
+            {subtitleLine2}
           </p>
         </div>
       </section>
