@@ -9,7 +9,7 @@ const mockTopics = [
     description: "Lerne der, die, das und ein, eine - bestimmte und unbestimmte Artikel für 555 Wörter",
     icon: "articles" as const,
     progress: 35,
-    totalChapters: 15,
+    totalChapters: 19,
     completedChapters: 3,
   },
   {

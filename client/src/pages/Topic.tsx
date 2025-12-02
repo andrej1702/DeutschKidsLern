@@ -25,7 +25,11 @@ const topicData: Record<string, { title: string; description: string; chapters: 
       { id: 12, title: "Essen - ein, eine", exerciseCount: 12 },
       { id: 13, title: "Im Alltag - ein, eine", exerciseCount: 12 },
       { id: 14, title: "Gemischt - der/die/das oder ein/eine", exerciseCount: 12 },
-      { id: 15, title: "Alle Artikel - Abschlusstest", exerciseCount: 12 },
+      { id: 15, title: "Spielzeug und Hobbys", exerciseCount: 12 },
+      { id: 16, title: "Wetter und Jahreszeiten", exerciseCount: 12 },
+      { id: 17, title: "Gebäude und Orte", exerciseCount: 12 },
+      { id: 18, title: "Sport und Freizeit", exerciseCount: 12 },
+      { id: 19, title: "Alle Artikel - Abschlusstest", exerciseCount: 12 },
     ],
   },
   prepositions: {
