@@ -15,7 +15,7 @@ const mockTopics = [
   {
     id: "prepositions",
     title: "Präpositionen",
-    description: "Im, auf, in, um - lerne die richtigen Präpositionen im Kontext zu benutzen",
+    description: "Im, auf, unter, über, neben, in, um - lerne die richtigen Präpositionen",
     icon: "prepositions" as const,
     progress: 0,
     totalChapters: 8,

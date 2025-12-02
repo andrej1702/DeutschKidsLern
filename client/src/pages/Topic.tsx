@@ -25,7 +25,7 @@ const topicData: Record<string, { title: string; description: string; chapters: 
   },
   prepositions: {
     title: "Präpositionen",
-    description: "Lerne im, auf, in, um und mehr richtig zu benutzen",
+    description: "Lerne im, auf, unter, über, neben und mehr richtig zu benutzen",
     chapters: [
       { id: 1, title: "Wo ist was? (auf, unter, neben)", exerciseCount: 12 },
       { id: 2, title: "Im Haus (in, an, auf)", exerciseCount: 12 },
