@@ -52,7 +52,7 @@ export default function Home() {
             <span className="text-indigo-500">o</span>
             <span>German</span>!
           </h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-description">
+          <p className="text-lg text-white font-semibold max-w-2xl mx-auto" data-testid="text-hero-description">
             {subtitleLine1}
             <br />
             {subtitleLine2}
