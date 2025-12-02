@@ -6,10 +6,10 @@ const mockTopics = [
   {
     id: "articles",
     title: "Artikel lernen",
-    description: "Lerne der, die, das - bestimmte und unbestimmte Artikel für 500 wichtige Wörter",
+    description: "Lerne der, die, das und ein, eine - bestimmte und unbestimmte Artikel für 555 Wörter",
     icon: "articles" as const,
     progress: 35,
-    totalChapters: 10,
+    totalChapters: 15,
     completedChapters: 3,
   },
   {

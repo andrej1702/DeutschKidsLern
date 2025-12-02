@@ -9,7 +9,7 @@ import { useChapterProgress } from "@/hooks/useChapterProgress";
 const topicData: Record<string, { title: string; description: string; chapters: { id: number; title: string; exerciseCount: number }[] }> = {
   articles: {
     title: "Artikel lernen",
-    description: "Lerne der, die, das für die wichtigsten 500 Wörter",
+    description: "Lerne der, die, das und ein, eine - bestimmte und unbestimmte Artikel für 555 Wörter",
     chapters: [
       { id: 1, title: "Tiere - der, die, das", exerciseCount: 12 },
       { id: 2, title: "Essen und Trinken", exerciseCount: 12 },
@@ -21,6 +21,11 @@ const topicData: Record<string, { title: string; description: string; chapters: 
       { id: 8, title: "Natur", exerciseCount: 12 },
       { id: 9, title: "Berufe", exerciseCount: 12 },
       { id: 10, title: "Verkehrsmittel", exerciseCount: 12 },
+      { id: 11, title: "Tiere - ein, eine", exerciseCount: 12 },
+      { id: 12, title: "Essen - ein, eine", exerciseCount: 12 },
+      { id: 13, title: "Im Alltag - ein, eine", exerciseCount: 12 },
+      { id: 14, title: "Gemischt - der/die/das oder ein/eine", exerciseCount: 12 },
+      { id: 15, title: "Alle Artikel - Abschlusstest", exerciseCount: 12 },
     ],
   },
   prepositions: {
