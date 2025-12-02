@@ -55,7 +55,7 @@ export function useChapterProgress() {
     setProgress(prev => ({
       ...prev,
       [topicId]: {
-        ...prev[topicId],
+        ...(prev[topicId] ?? {}),
         [chapterId]: {
           total,
           correct,
