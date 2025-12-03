@@ -18,7 +18,7 @@ async function callOpenRouter(messages: { role: string; content: string }[], sys
       "X-Title": "KidsGoGerman"
     },
     body: JSON.stringify({
-      model: "openai/gpt-4o-mini",
+      model: "openai/gpt-oss-20b:free",
       messages: [
         { role: "system", content: systemPrompt },
         ...messages
