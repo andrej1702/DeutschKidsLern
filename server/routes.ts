@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 
-const OPENROUTER_API_KEY = process.env.Openrouter_API_Key;
+const OPENROUTER_API_KEY = process.env.Openrouter_Mistral_API_Key;
 
 async function callOpenRouter(messages: { role: string; content: string }[], systemPrompt: string) {
   if (!OPENROUTER_API_KEY) {
@@ -18,7 +18,7 @@ async function callOpenRouter(messages: { role: string; content: string }[], sys
       "X-Title": "KidsGoGerman"
     },
     body: JSON.stringify({
-      model: "openai/gpt-oss-20b:free",
+      model: "mistralai/mistral-7b-instruct",
       messages: [
         { role: "system", content: systemPrompt },
         ...messages
