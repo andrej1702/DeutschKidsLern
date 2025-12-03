@@ -397,7 +397,7 @@ const exerciseData: Record<string, Record<number, {
   },
   prepositions: {
     1: {
-      chapterTitle: "Wo ist was? (auf, unter, neben)",
+      chapterTitle: "Wo ist was? (in, an, auf, unter, über, neben, vor, hinter, zwischen)",
       exercises: [
         { id: 1, sentence: "Die Katze sitzt _____ dem Stuhl.", blankPosition: 3, correctAnswer: "auf", alternatives: ["unter", "neben"], hint: "Alle Ortsangaben sind hier möglich: auf, unter, neben" },
         { id: 2, sentence: "Der Ball liegt _____ dem Tisch.", blankPosition: 3, correctAnswer: "auf", alternatives: ["unter", "neben"], hint: "Alle Ortsangaben sind hier möglich: auf, unter, neben" },
@@ -417,7 +417,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'Auf', 'unter' oder 'neben' - je nachdem wo die Tasse ist. Hier: auf dem Tisch.",
     },
     2: {
-      chapterTitle: "Im Haus (in, an, auf)",
+      chapterTitle: "Im Haus (in, an, auf, zum, zur, neben, über, unter, aus, nach)",
       exercises: [
         { id: 1, sentence: "Das Bild hängt _____ der Wand.", blankPosition: 3, correctAnswer: "an", hint: "'An' für Dinge, die an einer senkrechten Fläche befestigt sind." },
         { id: 2, sentence: "Die Bücher stehen _____ dem Regal.", blankPosition: 3, correctAnswer: "in", hint: "'In' für Dinge, die sich innerhalb eines Möbelstücks befinden." },
@@ -437,7 +437,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'An' benutzt man für Dinge, die an einer Wand oder Oberfläche befestigt sind.",
     },
     3: {
-      chapterTitle: "In der Stadt (durch, um, entlang)",
+      chapterTitle: "In der Stadt (durch, um, entlang, an, bei, gegenüber, bis)",
       exercises: [
         { id: 1, sentence: "Wir gehen _____ den Park.", blankPosition: 2, correctAnswer: "durch", hint: "'Durch' bedeutet, dass man einen Ort durchquert." },
         { id: 2, sentence: "Die Kinder laufen _____ das Haus.", blankPosition: 3, correctAnswer: "um", hint: "'Um' bedeutet herum, im Kreis." },
@@ -457,7 +457,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'Durch' benutzt man, wenn man etwas von einer Seite zur anderen durchquert.",
     },
     4: {
-      chapterTitle: "Zeit (vor, nach, während)",
+      chapterTitle: "Zeit (vor, nach, während, seit, bis, um, ab, gegen)",
       exercises: [
         { id: 1, sentence: "_____ dem Frühstück gehe ich zur Schule.", blankPosition: 0, correctAnswer: "Nach", hint: "'Nach' bedeutet zeitlich danach." },
         { id: 2, sentence: "_____ dem Unterricht spielen wir Fußball.", blankPosition: 0, correctAnswer: "Nach", alternatives: ["Vor"], hint: "'Nach' oder 'Vor' - beides ist grammatisch richtig." },
@@ -477,7 +477,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'Nach' bedeutet, dass etwas zeitlich später passiert.",
     },
     5: {
-      chapterTitle: "Bewegung (zu, von, nach)",
+      chapterTitle: "Bewegung (zu, von, nach, aus, in, durch, über, um)",
       exercises: [
         { id: 1, sentence: "Ich gehe _____ Schule.", blankPosition: 2, correctAnswer: "zur", hint: "'Zur' = zu + der (feminin)" },
         { id: 2, sentence: "Wir fahren _____ Berlin.", blankPosition: 2, correctAnswer: "nach", hint: "'Nach' für Städte und Länder ohne Artikel." },
@@ -497,7 +497,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'Zum' ist die Kurzform von 'zu dem'. Supermarkt ist maskulin.",
     },
     6: {
-      chapterTitle: "Mit wem? (mit, ohne, für)",
+      chapterTitle: "Mit wem? (mit, ohne, für, gegen, bei, außer, statt)",
       exercises: [
         { id: 1, sentence: "Ich spiele _____ meinem Freund.", blankPosition: 2, correctAnswer: "mit", hint: "'Mit' für Begleitung." },
         { id: 2, sentence: "Das Geschenk ist _____ meine Mutter.", blankPosition: 3, correctAnswer: "für", hint: "'Für' + Akkusativ für den Empfänger." },
@@ -517,7 +517,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "'Mit' benutzt man, um Begleitung auszudrücken. 'Mit' verlangt den Dativ.",
     },
     7: {
-      chapterTitle: "Wechselpräpositionen",
+      chapterTitle: "Wechselpräpositionen (in, an, auf, unter, über, vor, hinter, neben, zwischen)",
       exercises: [
         { id: 1, sentence: "Das Buch liegt auf _____ Tisch. (Dativ)", blankPosition: 3, correctAnswer: "dem", hint: "Dativ maskulin: der → dem (Wo? - Ort)" },
         { id: 2, sentence: "Ich lege das Buch auf _____ Tisch. (Akkusativ)", blankPosition: 4, correctAnswer: "den", hint: "Akkusativ maskulin: der → den (Wohin? - Bewegung)" },
@@ -537,7 +537,7 @@ const exerciseData: Record<string, Record<number, {
       exampleExplanation: "Bei Wechselpräpositionen: Wo? → Dativ, Wohin? → Akkusativ. Hier: Wo liegt der Hund? → Dativ.",
     },
     8: {
-      chapterTitle: "Gemischte Übungen",
+      chapterTitle: "Gemischte Übungen (alle Präpositionen)",
       exercises: [
         { id: 1, sentence: "Wir fahren _____ dem Auto zur Schule.", blankPosition: 2, correctAnswer: "mit", hint: "'Mit' für Transportmittel." },
         { id: 2, sentence: "Das Geschenk ist _____ dich.", blankPosition: 3, correctAnswer: "für", hint: "'Für' + Akkusativ." },
