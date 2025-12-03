@@ -18,7 +18,7 @@ async function callOpenRouter(messages: { role: string; content: string }[], sys
       "X-Title": "KidsGoGerman"
     },
     body: JSON.stringify({
-      model: "mistralai/mistral-7b-instruct",
+      model: "mistralai/mixtral-8x7b-instruct",
       messages: [
         { role: "system", content: systemPrompt },
         ...messages
