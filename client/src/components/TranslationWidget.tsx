@@ -10,12 +10,21 @@ interface TranslationWidgetProps {
   variant?: "floating" | "inline";
 }
 
+type TargetLanguage = "en" | "tl" | "tr";
+
+const targetLanguages: { code: TargetLanguage; label: string; flag: string }[] = [
+  { code: "en", label: "English", flag: "🇬🇧" },
+  { code: "tl", label: "Tagalog", flag: "🇵🇭" },
+  { code: "tr", label: "Türkçe", flag: "🇹🇷" },
+];
+
 export default function TranslationWidget({ variant = "floating" }: TranslationWidgetProps) {
   const [isExpanded, setIsExpanded] = useState(false);
   const [inputText, setInputText] = useState("");
   const [translatedText, setTranslatedText] = useState("");
   const [explanation, setExplanation] = useState("");
   const [direction, setDirection] = useState<"de-en" | "en-de">("de-en");
+  const [targetLang, setTargetLang] = useState<TargetLanguage>("en");
   const [isLoading, setIsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<"translate" | "explain">("translate");
   const [error, setError] = useState("");
@@ -29,7 +38,8 @@ export default function TranslationWidget({ variant = "floating" }: TranslationW
     try {
       const response = await apiRequest("POST", "/api/translate", {
         text: inputText,
-        direction
+        direction,
+        targetLang
       });
       const data = await response.json();
       if (data.error) {
@@ -123,18 +133,32 @@ export default function TranslationWidget({ variant = "floating" }: TranslationW
               </TabsList>
 
               <TabsContent value="translate" className="mt-4">
-                <div className="flex flex-col sm:flex-row gap-3">
-                  <div className="flex items-center justify-center gap-2 sm:flex-col sm:gap-1">
-                    <span className="text-sm font-medium">{direction === "de-en" ? "Deutsch" : "English"}</span>
-                    <Button variant="ghost" size="icon" onClick={toggleDirection} className="h-8 w-8">
-                      <ArrowRightLeft className="h-4 w-4" />
-                    </Button>
-                    <span className="text-sm font-medium">{direction === "de-en" ? "English" : "Deutsch"}</span>
+                <div className="mb-3">
+                  <p className="text-xs text-muted-foreground mb-2">Zielsprache:</p>
+                  <div className="flex gap-2 flex-wrap">
+                    {targetLanguages.map((lang) => (
+                      <Button
+                        key={lang.code}
+                        variant={targetLang === lang.code ? "default" : "outline"}
+                        size="sm"
+                        onClick={() => {
+                          setTargetLang(lang.code);
+                          setTranslatedText("");
+                        }}
+                        className="gap-1.5"
+                        data-testid={`button-lang-${lang.code}`}
+                      >
+                        <span>{lang.flag}</span>
+                        <span>{lang.label}</span>
+                      </Button>
+                    ))}
                   </div>
+                </div>
+                <div className="flex flex-col sm:flex-row gap-3">
                   <div className="flex-1 flex gap-2">
                     <div className="relative flex-1">
                       <Input
-                        placeholder={direction === "de-en" ? "Deutsches Wort..." : "English word..."}
+                        placeholder="Deutsches Wort eingeben..."
                         value={inputText}
                         onChange={(e) => setInputText(e.target.value)}
                         onKeyDown={(e) => e.key === "Enter" && handleTranslate()}

@@ -45,15 +45,21 @@ export async function registerRoutes(
   // Translation endpoint
   app.post("/api/translate", async (req, res) => {
     try {
-      const { text, direction } = req.body;
+      const { text, direction, targetLang = "en" } = req.body;
       
-      if (!text || !direction) {
-        return res.status(400).json({ error: "Text and direction are required" });
+      if (!text) {
+        return res.status(400).json({ error: "Text is required" });
       }
 
-      const systemPrompt = direction === "de-en" 
-        ? "You are a German-English translator for children learning German. Translate the German word or phrase to English. Reply with ONLY the translation, nothing else."
-        : "You are an English-German translator for children learning German. Translate the English word or phrase to German. Reply with ONLY the translation, nothing else.";
+      const languageNames: Record<string, string> = {
+        en: "English",
+        tl: "Tagalog (Filipino)",
+        tr: "Turkish"
+      };
+
+      const targetLanguage = languageNames[targetLang] || "English";
+
+      const systemPrompt = `You are a German-${targetLanguage} translator for children learning German. Translate the German word or phrase to ${targetLanguage}. Reply with ONLY the translation, nothing else. Do not add any explanations or extra text.`;
 
       const translation = await callOpenRouter(
         [{ role: "user", content: text }],
